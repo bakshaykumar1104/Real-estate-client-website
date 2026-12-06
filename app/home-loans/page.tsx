@@ -9,14 +9,8 @@ export const metadata: Metadata = {
     "Calculate illustrative monthly home loan EMIs and connect with AK Groups & Finance for documentation coordination.",
 };
 
-export default async function HomeLoansPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const sp = await searchParams;
-  const priceParam = typeof sp.price === "string" ? Number(sp.price) : 6000000;
-  const initialPrice = Number.isFinite(priceParam) && priceParam >= 500000 ? priceParam : 6000000;
+export default function HomeLoansPage() {
+  const initialPrice = 6000000;
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-16 space-y-12">

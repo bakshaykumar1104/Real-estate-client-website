@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
@@ -9,7 +8,6 @@ import "@fontsource/noto-sans-telugu/500.css";
 import "@fontsource/noto-sans-telugu/600.css";
 import "@fontsource/noto-sans-telugu/700.css";
 import { BRAND_CONFIG } from "@/config/brand";
-import { getCurrentSessionUser } from "@/lib/auth/session";
 import { getRuntimeModeInfo, getWebsiteSettings } from "@/lib/db/repository";
 import { PlatformProvider } from "@/components/providers/PlatformProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -80,14 +78,8 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const cookieStore = await cookies();
-  const cookieLang = cookieStore.get("akg_lang")?.value;
-  const initialLang: Language = cookieLang === "te" ? "te" : "en";
-
-  const [settings, sessionUser] = await Promise.all([
-    getWebsiteSettings(),
-    getCurrentSessionUser(),
-  ]);
+  const initialLang: Language = "en";
+  const settings = await getWebsiteSettings();
   const runtime = getRuntimeModeInfo();
 
   return (
@@ -100,7 +92,7 @@ export default async function RootLayout({
       <body className="min-h-screen flex flex-col bg-[#F3F0E6] text-[#14251F]">
         <PlatformProvider
           initialLang={initialLang}
-          initialUser={sessionUser}
+          initialUser={null}
           initialSettings={settings}
           isDemoMode={runtime.isDemoMode}
         >

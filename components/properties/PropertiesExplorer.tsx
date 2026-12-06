@@ -89,6 +89,70 @@ export function PropertiesExplorer({
     return p;
   }
 
+  function filterAndSortLocally(overrideSort?: string, overridePage = 1): PropertySearchResult {
+    const activeSort = overrideSort ?? sort;
+    const minP = minPrice ? Number(minPrice) : null;
+    const maxP = maxPrice ? Number(maxPrice) : null;
+    const minB = !isPlotCategory && bedrooms ? Number(bedrooms) : null;
+    const minBath = !isPlotCategory && bathrooms ? Number(bathrooms) : null;
+    const minA = minArea ? Number(minArea) : null;
+    const query = q.trim().toLowerCase();
+
+    const filtered = initialResult.items.filter((p) => {
+      if (intent !== "all" && p.listing_intent !== intent) return false;
+      if (category !== "all" && p.category !== category) return false;
+      if (locality !== "all" && p.locality_slug !== locality) return false;
+      if (minP !== null && (p.is_price_on_request || !p.price_inr || p.price_inr < minP)) return false;
+      if (maxP !== null && (p.is_price_on_request || !p.price_inr || p.price_inr > maxP)) return false;
+      if (minB !== null && (p.bedrooms === null || p.bedrooms < minB)) return false;
+      if (minBath !== null && (p.bathrooms === null || p.bathrooms < minBath)) return false;
+      if (minA !== null && ((p.built_up_area_sqft ?? p.plot_area_sqyd ?? 0) < minA)) return false;
+      if (facing !== "all" && p.facing !== facing) return false;
+      if (!isPlotCategory && furnishing !== "all" && p.furnishing !== furnishing) return false;
+      if (constructionStatus !== "all" && p.construction_status !== constructionStatus) return false;
+      if (transactionType !== "all" && p.transaction_type !== transactionType) return false;
+      if (parking && p.parking_spaces <= 0) return false;
+      if (!isPlotCategory && lift && !p.has_lift) return false;
+      if (!isPlotCategory && balcony && !p.amenities.some((a) => a.toLowerCase().includes("balcony"))) {
+        return false;
+      }
+      if (loanAssistance && !p.loan_assistance_available) return false;
+      if (query) {
+        const hay = `${p.property_code} ${p.title_en} ${p.locality} ${p.category} ${p.description_en}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    filtered.sort((a, b) => {
+      if (activeSort === "price_asc") {
+        const pa = a.is_price_on_request ? Number.MAX_SAFE_INTEGER : (a.price_inr ?? Number.MAX_SAFE_INTEGER);
+        const pb = b.is_price_on_request ? Number.MAX_SAFE_INTEGER : (b.price_inr ?? Number.MAX_SAFE_INTEGER);
+        return pa - pb;
+      }
+      if (activeSort === "price_desc") {
+        const pa = a.is_price_on_request ? -1 : (a.price_inr ?? -1);
+        const pb = b.is_price_on_request ? -1 : (b.price_inr ?? -1);
+        return pb - pa;
+      }
+      if (activeSort === "area_desc") {
+        return (b.built_up_area_sqft ?? b.plot_area_sqyd ?? 0) - (a.built_up_area_sqft ?? a.plot_area_sqyd ?? 0);
+      }
+      if (activeSort === "newest") {
+        return b.created_at.localeCompare(a.created_at);
+      }
+      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+    });
+
+    return {
+      items: filtered,
+      total: filtered.length,
+      page: overridePage,
+      pageSize: 100,
+      totalPages: 1,
+    };
+  }
+
   async function applyFilters(overridePage = 1) {
     setPage(overridePage);
     const params = buildParams(overridePage);
@@ -98,18 +162,8 @@ export function PropertiesExplorer({
     const qs = urlQuery.toString();
     router.replace(qs ? `${basePath}?${qs}` : basePath, { scroll: false });
 
-    setLoading(true);
     setError(null);
-    try {
-      const res = await fetch(`/api/properties?${params.toString()}`);
-      if (!res.ok) throw new Error("Failed to load listings");
-      const data = (await res.json()) as PropertySearchResult;
-      setResult(data);
-    } catch {
-      setError("Could not refresh listings. Please check your connection and retry.");
-    } finally {
-      setLoading(false);
-    }
+    setResult(filterAndSortLocally(sort, overridePage));
   }
 
   function resetAllFilters() {
@@ -490,16 +544,8 @@ export function PropertiesExplorer({
                   const qs = urlQuery.toString();
                   router.replace(qs ? `${basePath}?${qs}` : basePath, { scroll: false });
 
-                  setLoading(true);
                   setError(null);
-                  fetch(`/api/properties?${p.toString()}`)
-                    .then((r) => {
-                      if (!r.ok) throw new Error("Sort failed");
-                      return r.json();
-                    })
-                    .then((d) => setResult(d))
-                    .catch(() => setError("Could not sort listings. Please retry."))
-                    .finally(() => setLoading(false));
+                  setResult(filterAndSortLocally(nextSort, 1));
                 }}
                 className="px-3 py-2 rounded-xl border border-[#123C32]/20 bg-[#F3F0E6] font-ui text-xs font-medium text-[#14251F]"
               >

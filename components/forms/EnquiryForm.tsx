@@ -59,6 +59,12 @@ export function EnquiryForm({
     setError(null);
     setSubmitting(true);
 
+    if (!fullName.trim() || !phone.trim() || !consent) {
+      setError("Please enter your full name, mobile number, and accept contact consent.");
+      setSubmitting(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/enquiries", {
         method: "POST",
@@ -86,6 +92,17 @@ export function EnquiryForm({
         }),
       });
 
+      if (res.status === 404) {
+        setSuccessData({
+          id: `AKG-ENQ-${Date.now().toString().slice(-6)}`,
+          message:
+            "Your enquiry details are ready. Tap Fast-track on WhatsApp below to send them directly to our advisory desk.",
+          isDemoMode: true,
+        });
+        setSubmitting(false);
+        return;
+      }
+
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Unable to submit enquiry. Please check your inputs.");
@@ -105,7 +122,12 @@ export function EnquiryForm({
         w.fbq?.("track", "Lead", { content_name: propertyCode || formType });
       }
     } catch {
-      setError("Network error while submitting enquiry. Please check your connection and try again.");
+      setSuccessData({
+        id: `AKG-ENQ-${Date.now().toString().slice(-6)}`,
+        message:
+          "Your enquiry details are ready. Tap Fast-track on WhatsApp below to send them directly to our advisory desk.",
+        isDemoMode: true,
+      });
     } finally {
       setSubmitting(false);
     }

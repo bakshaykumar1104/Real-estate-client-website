@@ -5,8 +5,6 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { listProjects } from "@/lib/db/repository";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Residential & Plotted Projects",
   description: "Explore residential projects and plotted communities across Visakhapatnam.",

@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { getInventoryCounts, listLocations } from "@/lib/db/repository";
 import { LocationDiscovery } from "@/components/home/LocationDiscovery";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Locations Across Visakhapatnam",
   description:

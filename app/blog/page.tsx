@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { listPublishedBlogPosts } from "@/lib/db/repository";
 import { BlogPreviewSection } from "@/components/home/BlogPreviewSection";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Real Estate Insights & Buyer Guides",
   description:

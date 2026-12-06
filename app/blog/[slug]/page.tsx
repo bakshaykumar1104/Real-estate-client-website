@@ -4,10 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BookOpen, Clock } from "lucide-react";
-import { getBlogPostBySlug } from "@/lib/db/repository";
+import { getBlogPostBySlug, listPublishedBlogPosts } from "@/lib/db/repository";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 
-export const dynamic = "force-dynamic";
+export async function generateStaticParams() {
+  const posts = await listPublishedBlogPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
 
 export async function generateMetadata({
   params,

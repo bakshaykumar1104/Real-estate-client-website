@@ -3,10 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Building, GraduationCap, Hospital, MapPin, Route, ShoppingBag, Train } from "lucide-react";
-import { getLocationBySlug, listPublicProperties } from "@/lib/db/repository";
+import { getLocationBySlug, listLocations, listPublicProperties } from "@/lib/db/repository";
 import { PropertiesExplorer } from "@/components/properties/PropertiesExplorer";
 
-export const dynamic = "force-dynamic";
+export async function generateStaticParams() {
+  const locs = await listLocations();
+  return locs.map((l) => ({ locality: l.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -29,10 +32,8 @@ export async function generateMetadata({
 
 export default async function LocalityPropertiesPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locality: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locality } = await params;
   const loc = await getLocationBySlug(locality);
@@ -40,15 +41,10 @@ export default async function LocalityPropertiesPage({
     notFound();
   }
 
-  const sp = await searchParams;
-  const str = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
-
   const initialResult = await listPublicProperties({
     locality: loc.slug,
-    category: str("category"),
-    intent: str("intent"),
-    sort: (str("sort") as "featured") || "featured",
-    pageSize: 12,
+    sort: "featured",
+    pageSize: 100,
   });
 
   const highlightBlocks = [

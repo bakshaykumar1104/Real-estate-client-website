@@ -9,8 +9,6 @@ import {
 } from "@/lib/db/repository";
 import { HomepageClientShell } from "@/components/home/HomepageClientShell";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: {
     absolute: `${BRAND_CONFIG.BRAND_FULL_NAME} | ${BRAND_CONFIG.PRIMARY_CITY} Real Estate & Property Advisory`,

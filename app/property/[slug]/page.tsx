@@ -5,7 +5,10 @@ import { BRAND_CONFIG } from "@/config/brand";
 import { getPublicPropertyBySlug, listPublicProperties } from "@/lib/db/repository";
 import { PropertyDetailView } from "@/components/properties/PropertyDetailView";
 
-export const dynamic = "force-dynamic";
+export async function generateStaticParams() {
+  const res = await listPublicProperties({ pageSize: 100 });
+  return res.items.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({
   params,

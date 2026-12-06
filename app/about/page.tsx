@@ -6,8 +6,6 @@ import { Building2, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import { BRAND_CONFIG, formatPhoneHref } from "@/config/brand";
 import { getWebsiteSettings } from "@/lib/db/repository";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "About Us",
   description:

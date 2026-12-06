@@ -6,36 +6,19 @@ import { getWebsiteSettings, listPublicProperties } from "@/lib/db/repository";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { SiteVisitForm } from "@/components/forms/SiteVisitForm";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Contact & Schedule a Site Visit",
   description:
     "Connect with AK Groups & Finance in Sri Nagar, Gajuwaka, Visakhapatnam for property enquiries, marketing assistance, or guided site visits.",
 };
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const sp = await searchParams;
-  const service = typeof sp.service === "string" ? sp.service : "general_enquiry";
-  const topic = typeof sp.topic === "string" ? sp.topic : "";
-
+export default async function ContactPage() {
   const [settings, propertiesResult] = await Promise.all([
     getWebsiteSettings(),
     listPublicProperties({ pageSize: 20 }),
   ]);
 
-  const formType =
-    service === "marketing_assistance"
-      ? "marketing_assistance"
-      : service === "home_loan"
-        ? "home_loan"
-        : service === "callback"
-          ? "callback"
-          : "general_enquiry";
+  const formType = "general_enquiry" as const;
 
   const propertyOptions = propertiesResult.items.map((p) => ({
     id: p.id,
@@ -98,12 +81,7 @@ export default async function ContactPage({
         <div className="bg-white border border-[#123C32]/15 rounded-2xl p-6 sm:p-8">
           <EnquiryForm
             formType={formType}
-            defaultMessage={topic ? `Enquiring about: ${topic}` : ""}
-            heading={
-              formType === "marketing_assistance"
-                ? "Request Property Marketing Assistance"
-                : "Send a General or Callback Enquiry"
-            }
+            heading="Send a General or Callback Enquiry"
             subheading="Choose your preferred contact method and language (English or Telugu)."
           />
         </div>

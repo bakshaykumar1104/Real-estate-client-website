@@ -1,102 +1,26 @@
 import React from "react";
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { hasPermission, isStaffRole } from "@/lib/auth/permissions";
-import { getCurrentSessionUser } from "@/lib/auth/session";
-import {
-  getAdminOverviewMetrics,
-  getLeadActivities,
-  getRuntimeModeInfo,
-  getWebsiteSettings,
-  listAllBlogPostsAdmin,
-  listAllPropertiesAdmin,
-  listAuditLogsAdmin,
-  listFollowUpTasksAdmin,
-  listLeadsAdmin,
-  listLocations,
-  listOwnerSubmissionsAdmin,
-  listProjects,
-  listSiteVisitsAdmin,
-  listUsersAdmin,
-} from "@/lib/db/repository";
-import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
-
-export const dynamic = "force-dynamic";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Admin Workspace",
-  description: "Internal inventory, leads CRM, site visits, and settings workspace for AK Groups & Finance.",
+  description: "Admin CRM requires a Node.js server host.",
   robots: { index: false, follow: false },
 };
 
-export default async function AdminPage() {
-  const user = await getCurrentSessionUser();
-  if (!user || !isStaffRole(user.role)) {
-    redirect("/login?redirect=/admin");
-  }
-
-  const runtime = getRuntimeModeInfo();
-  const canSeePrivateProp = hasPermission(user.role, "properties:read_private");
-
-  const [
-    metrics,
-    rawProperties,
-    projects,
-    leads,
-    leadActivities,
-    visits,
-    submissions,
-    tasks,
-    locations,
-    posts,
-    users,
-    settings,
-    auditLogs,
-  ] = await Promise.all([
-    getAdminOverviewMetrics(30),
-    listAllPropertiesAdmin(),
-    listProjects(),
-    hasPermission(user.role, "leads:read") ? listLeadsAdmin() : Promise.resolve([]),
-    hasPermission(user.role, "leads:read") ? getLeadActivities() : Promise.resolve([]),
-    hasPermission(user.role, "visits:read") ? listSiteVisitsAdmin() : Promise.resolve([]),
-    hasPermission(user.role, "submissions:review") ? listOwnerSubmissionsAdmin() : Promise.resolve([]),
-    hasPermission(user.role, "leads:read") ? listFollowUpTasksAdmin() : Promise.resolve([]),
-    listLocations(),
-    listAllBlogPostsAdmin(),
-    listUsersAdmin(),
-    getWebsiteSettings(),
-    hasPermission(user.role, "audit:read") ? listAuditLogsAdmin() : Promise.resolve([]),
-  ]);
-
-  const properties = canSeePrivateProp
-    ? rawProperties
-    : rawProperties.map((p) => ({
-        ...p,
-        owner_name: null,
-        owner_phone: null,
-        owner_email: null,
-        internal_notes: null,
-      }));
-
+export default function AdminPage() {
   return (
-    <AdminDashboardClient
-      initial={{
-        user,
-        isDemoMode: runtime.isDemoMode,
-        metrics,
-        properties,
-        projects,
-        leads,
-        leadActivities,
-        visits,
-        submissions,
-        tasks,
-        locations,
-        posts,
-        users,
-        settings,
-        auditLogs,
-      }}
-    />
+    <div className="max-w-2xl mx-auto px-4 py-16 text-center space-y-4">
+      <h1 className="heading-3 text-[#14251F]">Admin CRM Unavailable on Static Hosting</h1>
+      <p className="body-6 text-[#68766F]">
+        This site is running as a static export on GitHub Pages, which does not run a backend server or database APIs. To use the Admin CRM and staff login, deploy the full-stack branch on a Node.js host or run locally.
+      </p>
+      <Link
+        href="/"
+        className="button-md inline-flex items-center px-4 py-2 rounded-xl bg-[#123C32] text-white"
+      >
+        Back to Home
+      </Link>
+    </div>
   );
 }
