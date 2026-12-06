@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   basePath: isGitHubPages ? "/Real-estate-client-website" : undefined,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGitHubPages ? "/Real-estate-client-website" : "",
+  },
   images: {
     loader: "custom",
     loaderFile: "./lib/image-loader.ts",
