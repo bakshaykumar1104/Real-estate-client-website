@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath: isGitHubPages ? "/Real-estate-client-website" : undefined,
   images: {
-    unoptimized: true,
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
   },
   experimental: {
     turbopackPluginRuntimeStrategy: "forceWorkerThreads",
