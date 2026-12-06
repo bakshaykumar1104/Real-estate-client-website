@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" fill="none">
+  <rect width="920" height="620" fill="#F6F4EF"/>
+  <rect x="24" y="24" width="872" height="572" stroke="#123C32" stroke-width="2" fill="#FFFFFF"/>
+  <text x="48" y="64" font-family="sans-serif" font-size="18" font-weight="700" fill="#123C32">ILLUSTRATIVE RESIDENTIAL CORNER PLOT SKETCH — 200 SQ.YDS</text>
+  <text x="48" y="88" font-family="sans-serif" font-size="12" fill="#68766F">Conceptual parcel diagram • Exact survey measurements must be verified with registered layout plan.</text>
+  <!-- North road -->
+  <rect x="80" y="130" width="760" height="68" fill="#E6E4DD"/>
+  <text x="460" y="170" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#14251F">30 FT INTERNAL BLACKTOP ROAD (NORTH)</text>
+  <!-- East road -->
+  <rect x="680" y="198" width="160" height="330" fill="#E6E4DD"/>
+  <text x="760" y="365" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#14251F">40 FT MAIN ROAD (EAST)</text>
+  <!-- Corner Plot -->
+  <rect x="200" y="198" width="480" height="290" stroke="#123C32" stroke-width="4" fill="#EEF3F0"/>
+  <text x="440" y="325" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#123C32">CORNER PLOT — 200 SQ.YDS</text>
+  <text x="440" y="356" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#14251F">Approx. 36 ft × 50 ft • East &amp; North Frontage</text>
+  <rect x="80" y="198" width="120" height="290" stroke="#C8C4BA" stroke-width="1.5" fill="#FAF9F5"/>
+  <text x="140" y="345" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#68766F">ADJACENT PARCEL</text>
+  <text x="48" y="574" font-family="sans-serif" font-size="12" fill="#123C32">ILLUSTRATIVE PLOT LAYOUT CONCEPT • AK GROUPS &amp; FINANCE</text>
+</svg>

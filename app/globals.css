@@ -1,26 +1,286 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ak-primary: #123c32;
+  --ak-secondary: #d9f36b;
+  --ak-bg-dark: #000000;
+  --ak-bg-elevated: #181818;
+  --ak-bg-card: #1f1f1f;
+  --ak-bg-subtle: #272727;
+  --ak-bg-hover: #313131;
+  --ak-bg-warm: #131209;
+  --ak-bg-light: #f3f0e6;
+  --ak-surface: #fffdf7;
+  --ak-text-dark: #14251f;
+  --ak-text-muted: #68766f;
+  --ak-hairline: rgba(255, 255, 255, 0.12);
+  --font-primary: "Manrope";
+  --font-telugu: "Noto Sans Telugu";
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest: var(--ak-primary);
+  --color-champagne: var(--ak-secondary);
+  --color-obsidian: var(--ak-bg-dark);
+  --color-ivory: var(--ak-bg-light);
+  --color-surface: var(--ak-surface);
+  --color-ink: var(--ak-text-dark);
+  --color-sage: var(--ak-text-muted);
+
+  --font-serif: var(--font-primary), var(--font-telugu), system-ui, sans-serif;
+  --font-sans: var(--font-primary), var(--font-telugu), system-ui, sans-serif;
+  --font-ui: var(--font-primary), var(--font-telugu), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--ak-bg-dark);
+  color: #ffffff;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ak-bg-light);
+  color: var(--ak-text-dark);
+  font-family: var(--font-primary), var(--font-telugu), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-lang="te"] body,
+html[lang="te"] body {
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-primary), var(--font-telugu), system-ui, sans-serif;
+  font-style: normal;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.font-editorial,
+.font-ui {
+  font-family: var(--font-primary), var(--font-telugu), system-ui, sans-serif;
+  font-style: normal;
+}
+
+/* Part B1 Named Text Styles */
+.heading-1 { @apply text-6xl font-semibold tracking-tight; text-wrap: balance; }
+.heading-2 { @apply text-5xl font-semibold tracking-tight; text-wrap: balance; }
+.heading-3 { @apply text-4xl font-semibold tracking-tight; text-wrap: balance; }
+.heading-4 { @apply text-3xl font-semibold tracking-tight; text-wrap: balance; }
+.heading-5 { @apply text-2xl font-semibold tracking-tight; text-wrap: balance; }
+.heading-6 { @apply text-xl font-semibold tracking-tight; text-wrap: balance; }
+
+.title-1 { @apply text-xl font-medium; }
+.title-2 { @apply text-lg font-medium; }
+.title-3 { @apply text-base font-medium; }
+.title-4 { @apply text-sm font-medium; }
+.title-5 { @apply text-xs font-medium; }
+
+.body-1 { @apply text-base font-semibold; text-wrap: pretty; }
+.body-2 { @apply text-base font-medium; text-wrap: pretty; }
+.body-3 { @apply text-base font-normal; text-wrap: pretty; }
+.body-4 { @apply text-sm font-semibold; text-wrap: pretty; }
+.body-5 { @apply text-sm font-medium; text-wrap: pretty; }
+.body-6 { @apply text-sm font-normal; text-wrap: pretty; }
+
+.button-lg { @apply text-lg font-semibold; }
+.button-md { @apply text-base font-semibold; }
+.button-sm { @apply text-sm font-semibold; }
+.button-xsm { @apply text-xs font-semibold; }
+
+.caption-1 { @apply text-sm font-medium; }
+.caption-2 { @apply text-sm font-normal; }
+.caption-3 { @apply text-xs font-semibold; }
+.caption-4 { @apply text-xs font-medium; }
+.caption-5 { @apply text-xs font-normal; }
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--ak-secondary);
+  outline-offset: 2px;
+}
+
+/* Part B7 Reduced motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet map container overrides to stay beneath modals & header */
+.leaflet-container {
+  z-index: 10 !important;
+  font-family: var(--font-primary), system-ui, sans-serif !important;
+}
+
+/* Extension interference banner */
+.extension-notice {
+  color: #ffffff;
+  background: #181818;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.extension-notice__inner {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.extension-notice__icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #d9f36b;
+}
+
+.extension-notice__copy {
+  flex: 1;
+}
+.extension-notice__title {
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+.extension-notice__steps {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.extension-notice__dismiss {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+.extension-notice__dismiss:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* AK Groups property discovery experience */
+.homepage-shell {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(217, 243, 107, 0.055), transparent 34rem),
+    #000;
+}
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.home-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 12% -15% auto auto;
+  width: min(70vw, 900px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 243, 107, 0.11), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+.home-hero__visual {
+  box-shadow: 0 30px 100px -50px rgba(217, 243, 107, 0.45);
+  transform: rotate(1deg);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 500ms ease;
+}
+
+.home-hero__visual:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 36px 110px -48px rgba(217, 243, 107, 0.55);
+}
+
+.atlas-search__panel {
+  border-color: rgba(217, 243, 107, 0.32);
+  box-shadow: 0 28px 80px -44px rgba(217, 243, 107, 0.32), 0 18px 55px -24px rgba(0, 0, 0, 0.55);
+}
+
+.atlas-search__tabs [role="tab"] {
+  border: 1px solid rgba(18, 60, 50, 0.08);
+}
+
+.category-showcase,
+.location-showcase {
+  width: min(calc(100% - 2rem), 1440px);
+  border: 1px solid rgba(217, 243, 107, 0.18);
+  border-radius: 2rem;
+  background: linear-gradient(140deg, #f3f0e6 0%, #e9e5d9 100%);
+  color: #14251f;
+  box-shadow: 0 32px 90px -70px rgba(217, 243, 107, 0.75);
+}
+
+.category-showcase h2,
+.location-showcase h2 {
+  letter-spacing: -0.045em;
+}
+
+.category-showcase a.group,
+.location-showcase a.group {
+  box-shadow: 0 14px 36px -25px rgba(0, 0, 0, 0.65);
+}
+
+.category-showcase a.group:hover,
+.location-showcase a.group:hover {
+  box-shadow: 0 24px 46px -26px rgba(18, 60, 50, 0.5);
+  transform: translateY(-3px);
+}
+
+.homepage-shell > section:not(.home-hero) {
+  position: relative;
+}
+
+.homepage-shell > section:not(.home-hero) h2 {
+  letter-spacing: -0.04em;
+}
+
+.properties-explorer {
+  min-height: 70vh;
+}
+
+.properties-explorer > div:first-child {
+  border-color: rgba(18, 60, 50, 0.16);
+}
+
+.property-card {
+  box-shadow: 0 14px 36px -27px rgba(0, 0, 0, 0.55);
+}
+
+.property-card:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 640px) {
+  .category-showcase,
+  .location-showcase {
+    width: calc(100% - 1rem);
+    border-radius: 1.5rem;
+  }
+
+  .home-hero__visual {
+    transform: none;
+  }
 }

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" fill="none">
+  <rect width="920" height="620" fill="#F6F4EF"/>
+  <rect x="24" y="24" width="872" height="572" stroke="#123C32" stroke-width="2" fill="#FFFFFF"/>
+  <text x="48" y="64" font-family="sans-serif" font-size="18" font-weight="700" fill="#123C32">ILLUSTRATIVE DUPLEX VILLA GROUND &amp; FIRST LEVEL PLAN</text>
+  <text x="48" y="88" font-family="sans-serif" font-size="12" fill="#68766F">Conceptual Layout Only • Exact structural dimensions must be verified at site inspection.</text>
+  <!-- Ground Floor -->
+  <rect x="56" y="120" width="380" height="410" stroke="#14251F" stroke-width="3" fill="#FAF9F5"/>
+  <text x="246" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#123C32">GROUND LEVEL — GARDEN, PORTICO &amp; LIVING</text>
+  <rect x="76" y="165" width="160" height="120" stroke="#123C32" stroke-width="1.5" stroke-dasharray="5 4" fill="#EEF3F0"/>
+  <text x="156" y="228" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#123C32">CAR PORTICO</text>
+  <rect x="236" y="165" width="180" height="180" stroke="#14251F" stroke-width="1.5" fill="#FFFFFF"/>
+  <text x="326" y="255" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#14251F">DOUBLE-HEIGHT LIVING</text>
+  <rect x="76" y="285" width="160" height="225" stroke="#14251F" stroke-width="1.5" fill="#FFFFFF"/>
+  <text x="156" y="395" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#14251F">GUEST BEDROOM</text>
+  <rect x="236" y="345" width="180" height="165" stroke="#14251F" stroke-width="1.5" fill="#FFFFFF"/>
+  <text x="326" y="428" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#14251F">DINING &amp; KITCHEN</text>
+  <!-- First Floor -->
+  <rect x="484" y="120" width="380" height="410" stroke="#14251F" stroke-width="3" fill="#FAF9F5"/>
+  <text x="674" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#123C32">UPPER LEVEL — SUITES &amp; TERRACE LOUNGE</text>
+  <rect x="504" y="165" width="170" height="180" stroke="#14251F" stroke-width="1.5" fill="#FFFFFF"/>
+  <text x="589" y="255" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#14251F">PRIMARY SUITE</text>
+  <rect x="674" y="165" width="170" height="180" stroke="#14251F" stroke-width="1.5" fill="#FFFFFF"/>
+  <text x="759" y="255" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#14251F">BEDROOM 3</text>
+  <rect x="504" y="345" width="170" height="165" stroke="#14251F" stroke-width="1.5" fill="#FFFFFF"/>
+  <text x="589" y="428" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#14251F">BEDROOM 4 / STUDY</text>
+  <rect x="674" y="345" width="170" height="165" stroke="#123C32" stroke-width="1.5" stroke-dasharray="5 4" fill="#EEF3F0"/>
+  <text x="759" y="428" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#123C32">OPEN SIT-OUT TERRACE</text>
+  <text x="48" y="574" font-family="sans-serif" font-size="12" fill="#123C32">ILLUSTRATIVE ARCHITECTURAL CONCEPT • AK GROUPS &amp; FINANCE</text>
+</svg>
